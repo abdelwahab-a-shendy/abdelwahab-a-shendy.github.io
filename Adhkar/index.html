@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <!-- SEO وميتا تاج للمعاينة -->
+
     <meta name="description" content="صفحة أذكار الصباح والمساء والرقية الشرعية كاملة - التقرب إلى الله. أذكار يومية، تسابيح، رقية شرعية، حفظ تلقائي للتقدم.">
     <meta name="keywords" content="أذكار, أذكار الصباح, أذكار المساء, الرقية الشرعية, تسابيح, ذكر, دعاء">
     <meta name="author" content="عبدالوهاب أحمد شندي">
     
-    <!-- Open Graph tags للمعاينة على واتساب وفيسبوك وتويتر -->
     <meta property="og:title" content="📿 التقرب إلى الله - أذكار الصباح والمساء والرقية الشرعية">
     <meta property="og:description" content="أذكار الصباح (31 ذكر)، أذكار المساء (30 ذكر)، الرقية الشرعية كاملة من القرآن والسنة. عدادات تفاعلية وحفظ تلقائي.">
     <meta property="og:type" content="website">
@@ -22,7 +21,6 @@
     <meta name="twitter:description" content="أذكار يومية كاملة والرقية الشرعية مع عدادات تفاعلية وحفظ تلقائي">
     <meta name="twitter:image" content="https://cdn-icons-png.flaticon.com/512/3064/3064194.png">
     
-    <!-- رابط الصفحة الأساسي -->
     <link rel="canonical" href="https://abdelwahab-ahmed-shandy.github.io/Adhkar/">
     <title>التقرب إلى الله - الأذكار والرقية</title>
     <style>
@@ -47,7 +45,6 @@
             margin: 0 auto;
         }
 
-        /* رأس الصفحة مع التاريخ */
         .header {
             text-align: center;
             padding: 20px 10px;
@@ -77,7 +74,6 @@
             border-radius: 30px;
         }
 
-        /* شريط التحكم (حجم الخط + تصفير الكل) */
         .controls-bar {
             display: flex;
             justify-content: space-between;
@@ -324,7 +320,6 @@
             color: #4caf50;
         }
 
-        /* إشعار توست */
         .toast-notification {
             position: fixed;
             bottom: 30px;
@@ -434,14 +429,13 @@
 </div>
 
 <script>
-    // ================= التواريخ =================
-    function updateDates() {
+
+function updateDates() {
         const now = new Date();
-        // التاريخ الميلادي
+
         const gregorian = now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
         document.getElementById('gregorian-date').innerHTML = `📅 ${gregorian}`;
         
-        // التاريخ الهجري - استخدام API مجاني
         fetch('https://api.aladhan.com/v1/gToH?date=' + now.getDate() + '-' + (now.getMonth()+1) + '-' + now.getFullYear())
             .then(response => response.json())
             .then(data => {
@@ -458,7 +452,6 @@
     }
     updateDates();
 
-    // ================= التحكم في حجم الخط =================
     let currentFontSize = 1.5; // rem
     function updateFontSize() {
         document.querySelectorAll('.zekr-text').forEach(el => {
@@ -486,7 +479,6 @@
         }
     });
 
-    // ================= عرض الإشعار =================
     function showNotification(message) {
         const existingToast = document.querySelector('.toast-notification');
         if (existingToast) existingToast.remove();
@@ -498,7 +490,6 @@
         setTimeout(() => toast.remove(), 2000);
     }
 
-    // ================= بيانات الأذكار (كاملة كما هي) =================
     const morningAzkar = [
         { text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ<br>اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", blessing: "من قالها حين يصبح أجير من الجن حتى يمسى ومن قالها حين يمسى أجير من الجن حتى يصبح.", target: 1, source: "آية الكرسى - البقرة 255" },
         { text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.", blessing: "من قالها حين يصبح وحين يمسى كفته من كل شىء (الإخلاص والمعوذتين).", target: 3, source: "سورة الإخلاص" },
@@ -781,7 +772,6 @@
         });
     }
     
-    // تفعيل التبويبات
     const tabs = document.querySelectorAll('.tab-btn');
     tabs.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -792,10 +782,8 @@
         });
     });
     
-    // زر تصفير الكل
     document.getElementById('reset-all-btn').addEventListener('click', resetAllInCurrentSection);
     
-    // تحميل أذكار الصباح افتراضياً
     renderAzkar('morning');
 </script>
 </body>
